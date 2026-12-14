@@ -1,10 +1,10 @@
 # 🧘 PauseState
 
-A calming breathing exercise and meditation tracking app. Choose from guided breathing patterns, track your daily meditation habits, and build a consistent practice — all in your browser, no account required.
+[PauseState](https://pausestate.net/) offers a 3D breathing timer, three landscapes and two narrated meditations. Choose **Guided sessions** to start One Breath at a Time (5 minutes) or The Art of Listening (10 minutes). Both tracks include synthesized narration, bells and optional captions.
 
-**[Try it live →](https://pausestate.net)**
+The [original app](https://pausestate.net/v1/) retains its own history and daily goals in the same browser. The guided app keeps a separate session history.
 
-## Demo
+## Original PauseState (v1)
 
 <!-- Replace the image below with your own recording:
      1. Record a short GIF or MP4 of the app in action
@@ -40,10 +40,11 @@ A calming breathing exercise and meditation tracking app. Choose from guided bre
 ## Development
 
 ```bash
-npm install
-npm start       # dev server at http://localhost:3000
+npm ci
+npm start       # preview the guided app at http://127.0.0.1:3127
+npm run start:v1 # React development server for v1
 npm test        # run tests
-npm run build   # production build
+npm run build   # assemble and validate both apps in build/
 ```
 
 ## Deployment
@@ -56,9 +57,8 @@ Deploys automatically to GitHub Pages on push to `main` via GitHub Actions.
 
 ## Tech Stack
 
-React 19 - TypeScript - CSS animations - localStorage - GitHub Pages
+The guided app in `guided/` uses Canvas, Web Audio and local MP3s. The React app in `src/` builds with a /v1 asset prefix. Pull requests build both apps without deploying.
 
 ## License
 
 [MIT](LICENSE)
-
