@@ -1,0 +1,30 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Practice with free five- and ten-minute guided meditations, a breathing timer, animated landscapes and ambient sounds.">
+<title>PauseState · Meditation</title>
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<canvas aria-hidden="true"></canvas>
+<header>
+<div class="brand"><svg viewBox="0 0 48 40"><path d="M24 36Q6 37 3 15Q19 14 24 36Q42 37 45 15Q29 14 24 36ZM24 36Q6 19 24 3Q42 19 24 36Z"/></svg>PauseState</div>
+<button id="practice" aria-haspopup="dialog"><i data-icon="headphones"></i><span>Guided sessions</span><i data-icon="up"></i></button>
+<nav><button id="historyBtn" aria-label="Session history" title="Session history"><i data-icon="history"></i><span>History</span></button>
+<button id="full" aria-label="Toggle fullscreen" title="Fullscreen"><i data-icon="full"></i></button></nav>
+</header>
+<main>
+<div id="cue" aria-live="polite"></div>
+<div id="time" role="timer">05:00</div>
+<div class="actions"><button id="start"></button><button id="stop" hidden aria-label="End session" title="End session"><i data-icon="stop"></i></button></div>
+</main>
+<footer>
+<button id="scene"><i data-icon="mountain"></i><span>Scene<strong></strong></span></button>
+<button id="duration"><i data-icon="clock"></i><span>Duration<strong></strong></span></button>
+<button id="sound"><i data-icon="sound"></i><span>Soundscape<strong></strong></span></button>
+</footer>
+<dialog aria-labelledby="heading"><button id="close" aria-label="Close"><i data-icon="close"></i></button><h2 id="heading"></h2><section></section></dialog>
+<script type="module" src="/app.js"></script>
+</body></html>

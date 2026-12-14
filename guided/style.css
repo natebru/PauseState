@@ -1,0 +1,80 @@
+*{box-sizing:border-box}
+body{margin:0;color:#fff;background:#100e27;font:16px "Segoe UI",sans-serif;height:100dvh;min-height:440px;position:relative}
+canvas{width:100%;height:100%;position:absolute;inset:0;pointer-events:none}
+header,footer,nav,.brand,button,.actions,i{display:flex;align-items:center}
+header,footer{position:absolute;left:4%;right:4%;justify-content:space-between}
+header{top:4%}
+.brand{font-size:30px;font-weight:500;letter-spacing:-1px;gap:11px}
+svg{width:22px;height:22px;stroke:currentColor;stroke-width:1.65;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.brand svg{width:46px;height:40px;stroke-width:2}
+button{border:1px solid transparent;background:none;border-radius:40px;color:inherit;font:inherit;cursor:pointer;gap:10px;padding:11px 15px;justify-content:center;transition:background .25s,transform .25s}
+button:hover{background:#ffffff18;transform:translateY(-2px)}
+button:focus-visible{outline:2px solid white}
+[hidden]{display:none}
+nav{gap:14px;font-size:15px}
+nav button,#stop{background:#ffffff0b;border-color:#ffffff39;height:46px}
+#full,#stop,#close{width:46px;padding:0}
+main{position:absolute;top:64%;width:100%;text-align:center;pointer-events:none;text-shadow:0 2px 20px #1f163488}
+#cue{position:absolute;bottom:103%;width:100%;font-size:clamp(16px,2.5vh,24px);letter-spacing:2px}
+#time{font:200 clamp(52px,10vh,112px)/1.1 "Segoe UI Light","Segoe UI",sans-serif;letter-spacing:-.045em;font-variant-numeric:tabular-nums}
+.actions{justify-content:center;gap:12px;margin-top:2.6vh}
+.actions button{pointer-events:auto}
+#start{background:#fff8f5;color:#211c30;padding:0 32px;height:clamp(44px,6.6vh,62px);font-weight:600;box-shadow:0 4px 40px #ffbdde30}
+#start:hover{background:white;transform:scale(1.04)}
+#start svg{width:17px;fill:currentColor}
+footer{bottom:4%;display:grid;grid-template-columns:repeat(3,1fr)}
+footer button{justify-self:start;text-align:left;padding:10px 13px;gap:15px}
+footer button:nth-child(2){justify-self:center}
+footer button:last-child{justify-self:end}
+footer i:first-child{width:48px;height:48px;border:1px solid #ffffff3b;background:#ffffff0f;border-radius:50%;justify-content:center}
+footer span{font-size:12px;color:#d1cce3;letter-spacing:.6px}
+strong{display:block;color:white;font-size:17px;letter-spacing:0;font-weight:500;margin-top:3px}
+footer i:last-child svg{width:16px}
+dialog{width:min(375px,92%);border-radius:26px;background:#19162eef;color:white;backdrop-filter:blur(24px);border:1px solid #ffffff36;padding:26px;box-shadow:0 20px 80px #08041766}
+dialog::backdrop{background:#07052055;backdrop-filter:blur(5px)}
+h2{font-size:23px;font-weight:500;margin:0 0 20px}
+#close{position:absolute;right:14px;top:14px;height:42px}
+section button,section p,label{display:flex;justify-content:space-between;width:100%;border-radius:12px;padding:13px;align-items:center}
+section button[aria-pressed=true]{background:#c9b1ff29}
+label,p{font-size:14px;color:#ddd7ef}
+input{accent-color:#f2d4ff}
+@media(max-width:720px){
+header{top:3%}.brand{font-size:24px}.brand svg{width:37px}
+nav{gap:8px}nav span,footer i:last-child{display:none}
+nav button{width:42px;height:42px}
+footer{left:0;right:0;bottom:2%}
+footer button:nth-child(n){flex-direction:column;gap:6px;text-align:center;justify-self:center;padding:6px}
+footer span{font-size:10px}strong{font-size:13px}
+footer i:first-child{height:38px;width:38px}
+main{top:61%}
+}
+@media(max-height:660px){footer span{font-size:0}footer i:first-child{display:none}footer{bottom:1%}main{top:60%}strong{font-size:14px}.actions{margin-top:1vh}}
+#practice{position:absolute;left:50%;transform:translateX(-50%);gap:10px;padding:11px 18px;border:1px solid #ebd9ff60;background:#cbb4ff18;backdrop-filter:blur(15px);font-size:15px;white-space:nowrap}
+#practice:hover{background:#ffffff2e}
+#practice i:last-child svg{transform:rotate(180deg);width:15px}
+#practice i:first-child svg{width:19px}
+dialog:has(.course){width:min(426px,94vw)}
+.course{border:1px solid #fff2;padding:17px;text-align:left;margin:10px 0;display:grid;grid-template-columns:1fr auto;gap:6px 12px}
+.course strong{margin:0;font-size:18px}
+.course small{font-size:13px;color:#f4d4fc}
+.course span{grid-column:1/-1;font-size:14px;line-height:1.5;color:#d6cfe3}
+.course[aria-pressed=true]{border-color:#edccff80}
+section .preview{justify-content:center;gap:8px;color:#ffe0fc;font-size:14px;border:1px solid #fff2;margin:12px 0 4px}
+.preview svg{width:16px;height:16px;fill:currentColor}
+section p{margin:5px 0;padding:4px 0;line-height:1.55}
+section label{padding:10px 4px}
+section input[type=checkbox]{height:18px;width:18px}
+#cue.guidance{font:400 clamp(17px,2.6vh,25px)/1.32 Georgia,serif;letter-spacing:0;width:min(680px,92%);left:50%;transform:translateX(-50%);text-wrap:balance;text-shadow:0 2px 10px #100927,0 0 5px #100927;bottom:104%}
+@media(max-width:720px){
+ #practice{font-size:13px;gap:6px;padding:8px 10px;max-width:calc(100% - 184px)}
+ #practice span{overflow:hidden;text-overflow:ellipsis}
+ #practice i:last-child{display:none}
+ .brand{gap:5px;font-size:20px}
+ .brand svg{width:30px}
+ nav button{width:36px;height:36px}nav{gap:4px}
+ #cue.guidance{font-size:16px}
+}
+@media(max-width:510px){.brand{font-size:0}#practice{max-width:calc(100% - 136px);left:44%}}
+@media(max-height:580px){#cue.guidance{font-size:14px}#practice{padding:6px 10px}}
+
+section a{display:block;color:#f2d4ff;line-height:1.5;font-size:14px;margin-bottom:14px}
